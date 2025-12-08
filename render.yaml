@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: flask-blog-app
+    runtime: python
+    plan: free
+    buildCommand: pip install -r Blogging-Website-using-Flask/requirements.txt
+    startCommand: cd Blogging-Website-using-Flask && gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: FLASK_APP
+        value: Blogging-Website-using-Flask/app.py
+      - key: FLASK_ENV
+        value: production
+
